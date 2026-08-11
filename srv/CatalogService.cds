@@ -10,9 +10,7 @@ entity Emplyee as projection on master.employees;
 
 entity Items as projection on transaction.POItems;
 
-
 entity Products as projection on transaction.Product;
-
 
 entity Labels as projection on transaction.ProductText;
 
