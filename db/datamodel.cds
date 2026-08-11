@@ -76,80 +76,80 @@ context master {
 }
 
 context transaction {
-entity ProductText {
+    entity ProductText {
 
-    key NODE_KEY          : UUID;
+        key NODE_KEY : UUID;
 
-    PARENT                : Association to Product;
+            PARENT   : Association to Product;
 
-    LANGUAGE              : String(2);
-    TEXT                  : String(256);
-}
+            LANGUAGE : String(2);
+            TEXT     : String(256);
+    }
 
- entity POItems {
+    entity POItems {
 
-    key NODE_KEY          : UUID;
+        key NODE_KEY      : UUID;
 
-    PARENT                : Association to PurchaseOrder;
+            PARENT        : Association to PurchaseOrder;
 
-    PO_ITEM_POS           : Integer;
+            PO_ITEM_POS   : Integer;
 
-    PRODUCT               : Association to Product;
+            PRODUCT       : Association to Product;
 
-    CURRENCY_CODE         : String(4);
+            CURRENCY_CODE : String(4);
 
-    GROSS_AMOUNT          : Decimal(15,2);
-    NET_AMOUNT            : Decimal(15,2);
-    TAX_AMOUNT            : Decimal(15,2);
-}
+            GROSS_AMOUNT  : Decimal(15, 2);
+            NET_AMOUNT    : Decimal(15, 2);
+            TAX_AMOUNT    : Decimal(15, 2);
+    }
 
-entity PurchaseOrder {
+    entity PurchaseOrder {
 
-    key NODE_KEY          : UUID;
+        key NODE_KEY         : UUID;
 
-    PO_ID                 : String(24);
+            PO_ID            : String(24);
 
-    PARTNER               : Association to master.BusinessPartner;
+            PARTNER          : Association to master.BusinessPartner;
 
-    CURRENCY_CODE         : String(4);
+            CURRENCY_CODE    : String(4);
 
-    GROSS_AMOUNT          : Decimal(15,2);
-    NET_AMOUNT            : Decimal(15,2);
-    TAX_AMOUNT            : Decimal(15,2);
+            GROSS_AMOUNT     : Decimal(15, 2);
+            NET_AMOUNT       : Decimal(15, 2);
+            TAX_AMOUNT       : Decimal(15, 2);
 
-    LIFECYCLE_STATUS      : String(1);
-    OVERALL_STATUS        : String(1);
+            LIFECYCLE_STATUS : String(1);
+            OVERALL_STATUS   : String(1);
 
-    Items                 : Composition of many POItems
-                            on Items.PARENT = $self;
-}
+            Items            : Composition of many POItems
+                                   on Items.PARENT = $self;
+    }
 
-entity Product {
+    entity Product {
 
-    key NODE_KEY          : UUID;
+        key NODE_KEY       : UUID;
 
-    PRODUCT_ID            : String(28);
-    TYPE_CODE             : String(2);
-    CATEGORY              : String(32);
+            PRODUCT_ID     : String(28);
+            TYPE_CODE      : String(2);
+            CATEGORY       : String(32);
 
-    TAX_TARIF_CODE        : Integer;
+            TAX_TARIF_CODE : Integer;
 
-    MEASURE_UNIT          : String(2);
+            MEASURE_UNIT   : String(2);
 
-    WEIGHT_MEASURE        : Decimal(15,2);
-    WEIGHT_UNIT           : String(2);
+            WEIGHT_MEASURE : Decimal(15, 2);
+            WEIGHT_UNIT    : String(2);
 
-    CURRENCY_CODE         : String(4);
-    PRICE                 : Decimal(15,2);
+            CURRENCY_CODE  : String(4);
+            PRICE          : Decimal(15, 2);
 
-    WIDTH                 : Decimal(15,2);
-    DEPTH                 : Decimal(15,2);
-    HEIGHT                : Decimal(15,2);
-    DIM_UNIT              : String(2);
+            WIDTH          : Decimal(15, 2);
+            DEPTH          : Decimal(15, 2);
+            HEIGHT         : Decimal(15, 2);
+            DIM_UNIT       : String(2);
 
-    SUPPLIER              : Association to master.BusinessPartner;
+            SUPPLIER       : Association to master.BusinessPartner;
 
-    Texts                 : Composition of many ProductText
-                            on Texts.PARENT = $self;
-}
+            Texts          : Composition of many ProductText
+                                 on Texts.PARENT = $self;
+    }
 }
