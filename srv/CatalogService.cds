@@ -1,6 +1,6 @@
 using { anubhav.db.master as master,anubhav.db.transaction as transaction } from '../db/datamodel';
 
-service CatalogService //@(path:'/CatalogService') 
+service CatalogService @(path:'/CatalogService') 
 {
 entity EmpAddress as projection on master.Address;
 
